@@ -1,0 +1,47 @@
+experiment:
+  name: "IndicSent-M-Sifting-Truth-Hindi"
+  description: "Hindi sentiment fine-tuning with paired images and modality dropout."
+
+model:
+  name: "IndicSentM"
+  text_encoder:
+    name: "google/muril-base-cased"
+    freeze: true
+    lr: 0.0
+  vision_encoder:
+    name: "openai/clip-vit-base-patch32"
+    freeze: true
+    lr: 0.0
+  architecture:
+    hidden_dim: 512
+    num_heads: 8
+    dropout: 0.3
+    num_sentiment_classes: 3
+    num_offensive_classes: 2
+    fusion_lr: 2.0e-5
+
+data:
+  data_dir: "data/sifting_truth"
+  max_text_seq_len: 192
+  image_size: 224
+  num_workers: 0
+
+training:
+  epochs: 5
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  fp16: false
+  weight_decay: 0.01
+  warmup_ratio: 0.08
+  max_grad_norm: 1.0
+  modality_dropout: 0.4
+  loss_weights:
+    sentiment: 1.0
+    offensive: 0.0
+  early_stopping:
+    enabled: true
+    patience: 2
+    metric: "selection_score"
+    mode: "max"
+  output_dir: "checkpoints/sifting_truth"
+  seed: 42

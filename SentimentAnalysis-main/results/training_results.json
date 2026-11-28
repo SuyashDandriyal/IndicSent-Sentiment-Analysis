@@ -1,0 +1,223 @@
+{
+  "config": {
+    "text_model": "google/muril-base-cased",
+    "vision_model": "openai/clip-vit-base-patch32",
+    "hidden_dim": 512,
+    "num_heads": 8,
+    "dropout": 0.3,
+    "num_sentiment_classes": 3,
+    "num_offensive_classes": 2,
+    "freeze_vision": true,
+    "freeze_text": false,
+    "data_dir": "data/processed",
+    "max_text_seq_len": 64,
+    "image_size": 224,
+    "train_subset": 1200,
+    "val_subset": 300,
+    "test_subset": 300,
+    "epochs": 2,
+    "batch_size": 32,
+    "gradient_accumulation_steps": 1,
+    "lr_text": 1e-05,
+    "lr_fusion": 2e-05,
+    "lr_vision": 0.0,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "loss_weight_sentiment": 1.0,
+    "loss_weight_offensive": 1.0,
+    "early_stopping_patience": 3,
+    "fp16": false,
+    "seed": 42,
+    "output_dir": "checkpoints/experiment_final",
+    "results_file": "results/training_results.json"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 1.7282134451364215,
+        "sentiment_loss": 1.0290180397661108,
+        "offensive_loss": 0.6991953975275943
+      },
+      "val": {
+        "val_loss": 1.5914023756980895,
+        "sentiment_accuracy": 0.8529411764705882,
+        "sentiment_macro_f1": 0.8545912424242063,
+        "sentiment_weighted_f1": 0.8526266407513869,
+        "sentiment_report": {
+          "Negative": {
+            "precision": 0.9647058823529412,
+            "recall": 0.7192982456140351,
+            "f1-score": 0.8241206030150754,
+            "support": 114.0
+          },
+          "Neutral": {
+            "precision": 0.7293233082706767,
+            "recall": 1.0,
+            "f1-score": 0.8434782608695652,
+            "support": 97.0
+          },
+          "Positive": {
+            "precision": 0.9318181818181818,
+            "recall": 0.8631578947368421,
+            "f1-score": 0.8961748633879781,
+            "support": 95.0
+          },
+          "accuracy": 0.8529411764705882,
+          "macro avg": {
+            "precision": 0.8752824574805999,
+            "recall": 0.8608187134502924,
+            "f1-score": 0.8545912424242063,
+            "support": 306.0
+          },
+          "weighted avg": {
+            "precision": 0.879880910990909,
+            "recall": 0.8529411764705882,
+            "f1-score": 0.8526266407513869,
+            "support": 306.0
+          }
+        },
+        "bengali_sentiment_accuracy": 0.896551724137931,
+        "bengali_sentiment_macro_f1": 0.841004100410041,
+        "bengali_n_samples": 87,
+        "hindi_sentiment_accuracy": 1.0,
+        "hindi_sentiment_macro_f1": 1.0,
+        "hindi_n_samples": 3,
+        "hinglish_sentiment_accuracy": 0.8309859154929577,
+        "hinglish_sentiment_macro_f1": 0.8167137426746213,
+        "hinglish_n_samples": 213,
+        "telugu_sentiment_accuracy": 1.0,
+        "telugu_sentiment_macro_f1": 1.0,
+        "telugu_n_samples": 3,
+        "selection_score": 0.9144294607711656,
+        "languages_evaluated": [
+          "bengali",
+          "hindi",
+          "hinglish",
+          "telugu"
+        ],
+        "offensive_accuracy": 0.5446009389671361,
+        "offensive_macro_f1": 0.543150912106136,
+        "offensive_weighted_f1": 0.5459301302563863
+      },
+      "time_s": 1063.6754486560822
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 1.5831119982819808,
+        "sentiment_loss": 0.90385114205511,
+        "offensive_loss": 0.679260851521241
+      },
+      "val": {
+        "val_loss": 1.5327740550041198,
+        "sentiment_accuracy": 0.8627450980392157,
+        "sentiment_macro_f1": 0.862810950947298,
+        "sentiment_weighted_f1": 0.8596582848995816,
+        "sentiment_report": {
+          "Negative": {
+            "precision": 1.0,
+            "recall": 0.6842105263157895,
+            "f1-score": 0.8125,
+            "support": 114.0
+          },
+          "Neutral": {
+            "precision": 0.751937984496124,
+            "recall": 1.0,
+            "f1-score": 0.8584070796460177,
+            "support": 97.0
+          },
+          "Positive": {
+            "precision": 0.898989898989899,
+            "recall": 0.9368421052631579,
+            "f1-score": 0.9175257731958762,
+            "support": 95.0
+          },
+          "accuracy": 0.8627450980392157,
+          "macro avg": {
+            "precision": 0.8836426278286744,
+            "recall": 0.8736842105263157,
+            "f1-score": 0.862810950947298,
+            "support": 306.0
+          },
+          "weighted avg": {
+            "precision": 0.8900066173207989,
+            "recall": 0.8627450980392157,
+            "f1-score": 0.8596582848995816,
+            "support": 306.0
+          }
+        },
+        "bengali_sentiment_accuracy": 0.9080459770114943,
+        "bengali_sentiment_macro_f1": 0.857750257997936,
+        "bengali_n_samples": 87,
+        "hindi_sentiment_accuracy": 1.0,
+        "hindi_sentiment_macro_f1": 1.0,
+        "hindi_n_samples": 3,
+        "hinglish_sentiment_accuracy": 0.8403755868544601,
+        "hinglish_sentiment_macro_f1": 0.8174555012809185,
+        "hinglish_n_samples": 213,
+        "telugu_sentiment_accuracy": 1.0,
+        "telugu_sentiment_macro_f1": 1.0,
+        "telugu_n_samples": 3,
+        "selection_score": 0.9188014398197136,
+        "languages_evaluated": [
+          "bengali",
+          "hindi",
+          "hinglish",
+          "telugu"
+        ],
+        "offensive_accuracy": 0.6431924882629108,
+        "offensive_macro_f1": 0.5985915492957746,
+        "offensive_weighted_f1": 0.6130397407921709
+      },
+      "time_s": 1993.128261089325
+    }
+  ],
+  "test_metrics": {
+    "val_loss": 1.5305964469909668,
+    "sentiment_accuracy": 0.8464052287581699,
+    "sentiment_macro_f1": 0.8475151830113313,
+    "sentiment_weighted_f1": 0.8446203407995628,
+    "bengali_sentiment_accuracy": 0.9425287356321839,
+    "bengali_sentiment_macro_f1": 0.8944248308325978,
+    "bengali_n_samples": 87,
+    "hindi_sentiment_accuracy": 1.0,
+    "hindi_sentiment_macro_f1": 1.0,
+    "hindi_n_samples": 3,
+    "hinglish_sentiment_accuracy": 0.8028169014084507,
+    "hinglish_sentiment_macro_f1": 0.7732014672184508,
+    "hinglish_n_samples": 213,
+    "telugu_sentiment_accuracy": 1.0,
+    "telugu_sentiment_macro_f1": 1.0,
+    "telugu_n_samples": 3,
+    "selection_score": 0.9169065745127621,
+    "languages_evaluated": [
+      "bengali",
+      "hindi",
+      "hinglish",
+      "telugu"
+    ],
+    "offensive_accuracy": 0.676056338028169,
+    "offensive_macro_f1": 0.6258877434135166,
+    "offensive_weighted_f1": 0.6406810469537346
+  },
+  "best_val_selection_score": 0.9188014398197136,
+  "total_time_minutes": 52.4,
+  "dataset": {
+    "train_size": 1203,
+    "val_size": 306,
+    "test_size": 306,
+    "languages": [
+      "hinglish",
+      "bengali",
+      "telugu",
+      "hindi"
+    ],
+    "tasks": [
+      "sentiment (3-class)",
+      "offensive (2-class)"
+    ],
+    "augmented": true
+  }
+}
